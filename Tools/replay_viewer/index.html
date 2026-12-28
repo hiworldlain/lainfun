@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LainFun — eFootball 2027 2D Tactical Replay Viewer</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a26;
+    --border: #233046;
+    --text: #e6edf7;
+    --muted: #8ea0b8;
+    --accent: #38bdf8;
+    --stunning: #a855f7;
+    --ok: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 14px 18px;
+    gap: 12px;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+  .scoreboard {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .team-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: #1c2638;
+    border: 1px solid var(--border);
+  }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid #fff6; }
+  .score-box {
+    background: #090d14;
+    border: 1px solid var(--accent);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+  .clock-pill {
+    background: #1a2436;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    font-size: 14px;
+  }
+  .phase-pill {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #facc15;
+    background: #2b2612;
+    border: 1px solid #594b19;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 12px;
+    flex: 1;
+  }
+  @media (max-width: 1020px) {
+    .main-grid { grid-template-columns: 1fr; }
+  }
+  .canvas-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    display: block;
+    background: #144d2a;
+    border: 1px solid #2b4a36;
+  }
+  .transport {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button, select, label.file-btn {
+    background: #1e293b;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  button:hover, label.file-btn:hover { background: #2c3c55; }
+  button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; font-weight: 600; }
+  button.primary:hover { background: #0369a1; }
+  input[type="range"] { flex: 1; min-width: 160px; accent-color: var(--accent); }
+  .sidebar {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .sec-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  .toggles { display: flex; flex-direction: column; gap: 6px; }
+  .toggles label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 52px 1fr 52px;
+    align-items: center;
+    text-align: center;
+    padding: 4px 0;
+    border-bottom: 1px solid #1b2435;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-row span:nth-child(2) { color: var(--muted); font-size: 12px; }
+  .legend { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+  .legend-item { display: flex; align-items: center; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .status-line { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <div class="scoreboard">
+    <div class="team-pill"><span class="swatch" id="homeSwatch"></span><span id="homeLabel">HOME</span></div>
+    <div class="score-box" id="scoreBox">0 - 0</div>
+    <div class="team-pill"><span class="swatch" id="awaySwatch"></span><span id="awayLabel">AWAY</span></div>
+    <div class="clock-pill" id="clockPill">00'</div>
+    <div class="phase-pill" id="phasePill">KICKOFF</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <label class="file-btn">Load Replay JSON<input type="file" id="fileInput" accept=".json" style="display:none" /></label>
+    <span class="status-line" id="statusLine">Loading sample_replay.json...</span>
+  </div>
+</header>
+
+<div class="main-grid">
+  <div class="canvas-card">
+    <canvas id="pitchCanvas" width="1120" height="726"></canvas>
+    <div class="transport">
+      <button id="playBtn" class="primary">Play</button>
+      <button id="prevBtn">-1 Frame</button>
+      <button id="nextBtn">+1 Frame</button>
+      <select id="speedSel">
+        <option value="0.25">0.25x</option>
+        <option value="0.5">0.5x</option>
+        <option value="1" selected>1.0x</option>
+        <option value="2">2.0x</option>
+        <option value="4">4.0x</option>
+      </select>
+      <input type="range" id="scrubber" min="0" max="0" value="0" />
+      <span id="frameLabel" style="font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);">0 / 0</span>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div>
+      <div class="sec-title">Engineering Overlays</div>
+      <div class="toggles">
+        <label><input type="checkbox" id="ovOffside" checked /> Live Offside Lines</label>
+        <label><input type="checkbox" id="ovMatchup" checked /> Match-Up Intercept Cones</label>
+        <label><input type="checkbox" id="ovPA2" checked /> PA2 Assist Cone &amp; Target</label>
+        <label><input type="checkbox" id="ovBallArc" checked /> Ball Trail &amp; Landing Ring</label>
+        <label><input type="checkbox" id="ovTargets" checked /> AI Run / Intent Arrows</label>
+        <label><input type="checkbox" id="ovAnchors" /> Formation Anchor Grid</label>
+        <label><input type="checkbox" id="ovStamina" checked /> Player Stamina Rings</label>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec-title">Match Telemetry</div>
+      <div id="statsTable"></div>
+    </div>
+
+    <div>
+      <div class="sec-title">Visual Legend</div>
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#38bdf8"></span> Match-Up Jockey Cone</div>
+        <div class="legend-item"><span class="dot" style="background:#facc15"></span> Shielding / 2nd-Man Press Ring</div>
+        <div class="legend-item"><span class="dot" style="background:#a855f7"></span> Stunning Kick Blue-Violet Charge</div>
+        <div class="legend-item"><span class="dot" style="background:#22c55e"></span> PA2 Assist Cone &amp; Lock Target</div>
+        <div class="legend-item"><span class="dot" style="background:#ef4444"></span> Live 2nd-Last Defender Offside Line</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const PHASES = ["KickOff","InPlay","Goal!","ThrowIn","Corner","GoalKick","FreeKick","Penalty","HalfTime","FullTime"];
+const canvas = document.getElementById("pitchCanvas");
+const ctx = canvas.getContext("2d");
+
+let replay = null;
+let frameIdx = 0;
+let playing = false;
+let speed = 1.0;
+let lastTs = 0;
+let accum = 0;
+
+const $ = (id) => document.getElementById(id);
+const rgbStr = (c, a = 1) => `rgba(${Math.round(c[0]*255)},${Math.round(c[1]*255)},${Math.round(c[2]*255)},${a})`;
+
+function loadReplayData(data, label) {
+  replay = data;
+  frameIdx = 0;
+  playing = true;
+  $("playBtn").textContent = "Pause";
+  $("scrubber").max = Math.max(0, replay.frames.length - 1);
+  $("scrubber").value = 0;
+  $("homeSwatch").style.background = rgbStr(replay.meta.home.color);
+  $("awaySwatch").style.background = rgbStr(replay.meta.away.color);
+  $("homeLabel").textContent = `${replay.meta.home.short} (${replay.meta.home.formation} · ${replay.meta.home.style})`;
+  $("awayLabel").textContent = `${replay.meta.away.short} (${replay.meta.away.formation} · ${replay.meta.away.style})`;
+  $("statusLine").textContent = `${label} · ${replay.frames.length} frames @ ${replay.meta.fps.toFixed(0)}fps`;
+
+  const sh = replay.stats.home, sa = replay.stats.away;
+  const rows = [
+    [`${sh.possessionPct.toFixed(1)}%`, "Possession", `${sa.possessionPct.toFixed(1)}%`],
+    [`${sh.shots} (${sh.shotsOnTarget})`, "Shots (SoT)", `${sa.shots} (${sa.shotsOnTarget})`],
+    [`${sh.passesCompleted}/${sh.passesAttempted}`, "Passes", `${sa.passesCompleted}/${sa.passesAttempted}`],
+    [sh.matchUpInterceptions, "Match-Up Int", sa.matchUpInterceptions],
+    [sh.tacklesWon, "Clean Tackles", sa.tacklesWon],
+    [`${sh.gkSaves} (${sh.gkRebounds})`, "GK Saves (Reb)", `${sa.gkSaves} (${sa.gkRebounds})`],
+    [sh.offsides, "Offsides", sa.offsides],
+    [`${sh.fouls} (${sh.yellows}/${sh.reds})`, "Fouls (Y/R)", `${sa.fouls} (${sa.yellows}/${sa.reds})`],
+  ];
+  $("statsTable").innerHTML = rows.map(r => `<div class="stat-row"><strong>${r[0]}</strong><span>${r[1]}</span><strong>${r[2]}</strong></div>`).join("");
+  render();
+}
+
+function worldToCanvas(wx, wy) {
+  const pad = 42;
+  const pl = replay ? replay.meta.pitchLength : 105;
+  const pw = replay ? replay.meta.pitchWidth : 68;
+  const sx = (canvas.width - pad * 2) / pl;
+  const sy = (canvas.height - pad * 2) / pw;
+  const scale = Math.min(sx, sy);
+  const ox = canvas.width * 0.5;
+  const oy = canvas.height * 0.5;
+  return { x: ox + wx * scale, y: oy + wy * scale, scale };
+}
+
+function drawPitch() {
+  const pl = replay ? replay.meta.pitchLength : 105;
+  const pw = replay ? replay.meta.pitchWidth : 68;
+  const tl = worldToCanvas(-pl / 2, -pw / 2);
+  const scale = tl.scale;
+  const wPx = pl * scale;
+  const hPx = pw * scale;
+
+  ctx.fillStyle = "#0e3b20";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Mowed grass stripes
+  const stripes = 14;
+  const sw = wPx / stripes;
+  for (let i = 0; i < stripes; i++) {
+    ctx.fillStyle = (i % 2 === 0) ? "#165c31" : "#1b6b3a";
+    ctx.fillRect(tl.x + i * sw, tl.y, sw, hPx);
+  }
+
+  ctx.strokeStyle = "rgba(255,255,255,0.82)";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(tl.x, tl.y, wPx, hPx);
+
+  // Halfway line & center circle
+  const mid = worldToCanvas(0, 0);
+  ctx.beginPath();
+  ctx.moveTo(mid.x, tl.y);
+  ctx.lineTo(mid.x, tl.y + hPx);
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(mid.x, mid.y, 9.15 * scale, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Penalty areas, goal areas, penalty spots, goals
+  const penL = 16.5 * scale, penW = 40.32 * scale;
+  const gL = 5.5 * scale, gW = 18.32 * scale;
+  const goalW = 7.32 * scale, goalD = 2.4 * scale;
+
+  // Left (Home 1st half)
+  ctx.strokeRect(tl.x, mid.y - penW / 2, penL, penW);
+  ctx.strokeRect(tl.x, mid.y - gW / 2, gL, gW);
+  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  ctx.fillRect(tl.x - goalD, mid.y - goalW / 2, goalD, goalW);
+  ctx.strokeRect(tl.x - goalD, mid.y - goalW / 2, goalD, goalW);
+
+  // Right (Away 1st half)
+  ctx.strokeRect(tl.x + wPx - penL, mid.y - penW / 2, penL, penW);
+  ctx.strokeRect(tl.x + wPx - gL, mid.y - gW / 2, gL, gW);
+  ctx.fillRect(tl.x + wPx, mid.y - goalW / 2, goalD, goalW);
+  ctx.strokeRect(tl.x + wPx, mid.y - goalW / 2, goalD, goalW);
+
+  // Penalty spots
+  ctx.fillStyle = "#fff";
+  ctx.beginPath(); ctx.arc(tl.x + 11 * scale, mid.y, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(tl.x + wPx - 11 * scale, mid.y, 2.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(mid.x, mid.y, 3, 0, Math.PI * 2); ctx.fill();
+}
+
+function render() {
+  drawPitch();
+  if (!replay || !replay.frames.length) return;
+  const f = replay.frames[frameIdx];
+  const scale = worldToCanvas(0, 0).scale;
+  const pw = replay.meta.pitchWidth;
+
+  $("scoreBox").textContent = `${f.hs} - ${f.as}`;
+  $("clockPill").textContent = `${Math.floor(f.m).toString().padStart(2, "0")}'`;
+  $("phasePill").textContent = PHASES[f.ph] || "PLAY";
+  $("frameLabel").textContent = `${frameIdx + 1} / ${replay.frames.length}`;
+  $("scrubber").value = frameIdx;
+
+  // 1) Offside Lines
+  if ($("ovOffside").checked) {
+    const drawOffLine = (wx, color) => {
+      const a = worldToCanvas(wx, -pw / 2);
+      const b = worldToCanvas(wx, pw / 2);
+      ctx.save();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    };
+    drawOffLine(f.hol, "rgba(56,189,248,0.7)");
+    drawOffLine(f.aol, "rgba(239,68,68,0.7)");
+  }
+
+  // 2) PA2 Assist Cone & Target
+  if ($("ovPA2").checked && f.pa) {
+    const [ox, oy, dx, dy, tx, ty, halfDeg] = f.pa;
+    const o = worldToCanvas(ox, oy);
+    const t = worldToCanvas(tx, ty);
+    const baseAng = Math.atan2(dy, dx);
+    const rad = halfDeg * Math.PI / 180;
+    ctx.save();
+    ctx.fillStyle = "rgba(34,197,94,0.14)";
+    ctx.beginPath();
+    ctx.moveTo(o.x, o.y);
+    ctx.arc(o.x, o.y, 18 * scale, baseAng - rad, baseAng + rad);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(34,197,94,0.85)";
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(o.x, o.y); ctx.lineTo(t.x, t.y); ctx.stroke();
+    ctx.restore();
+  }
+
+  // 3) Ball Trail & Predicted Landing Ring
+  if ($("ovBallArc").checked) {
+    const trailStart = Math.max(0, frameIdx - 22);
+    ctx.save();
+    ctx.beginPath();
+    for (let i = trailStart; i <= frameIdx; i++) {
+      const bf = replay.frames[i].b;
+      const pt = worldToCanvas(bf[0], bf[1]);
+      if (i === trailStart) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+    }
+    ctx.strokeStyle = "rgba(255,255,255,0.45)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Landing prediction ring when ball is loose/airborne
+    if (f.bo < 0) {
+      const lp = worldToCanvas(f.b[7], f.b[8]);
+      ctx.strokeStyle = "rgba(250,204,21,0.85)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.arc(lp.x, lp.y, 8, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // 4) Players + Overlays
+  const hCol = rgbStr(replay.meta.home.color);
+  const aCol = rgbStr(replay.meta.away.color);
+  for (let i = 0; i < 22; i++) {
+    const rp = f.p[i];
+    const [px, py, yaw, stam, chg, flags, ax, ay, tx, ty] = rp;
+    const isRed = (flags & 32) !== 0;
+    if (isRed) continue;
+    const isHome = i < 11;
+    const hasBall = (flags & 1) !== 0;
+    const isMatchUp = (flags & 2) !== 0;
+    const isShield = (flags & 4) !== 0;
+    const isStunning = (flags & 8) !== 0;
+    const is2ndPress = (flags & 16) !== 0;
+
+    const pt = worldToCanvas(px, py);
+
+    // Formation anchor ghost
+    if ($("ovAnchors").checked) {
+      const ap = worldToCanvas(ax, ay);
+      ctx.strokeStyle = isHome ? "rgba(56,189,248,0.22)" : "rgba(248,113,113,0.22)";
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pt.x, pt.y); ctx.lineTo(ap.x, ap.y); ctx.stroke();
+      ctx.beginPath(); ctx.arc(ap.x, ap.y, 3.5, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // AI Run / Target vector
+    if ($("ovTargets").checked && (i % 11 !== 0)) {
+      const tp = worldToCanvas(tx, ty);
+      const distPx = Math.hypot(tp.x - pt.x, tp.y - pt.y);
+      if (distPx > 8) {
+        ctx.strokeStyle = isHome ? "rgba(147,197,253,0.38)" : "rgba(252,165,165,0.38)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(pt.x, pt.y); ctx.lineTo(tp.x, tp.y); ctx.stroke();
+      }
+    }
+
+    // Match-Up interception cone
+    if ($("ovMatchup").checked && isMatchUp) {
+      const coneRad = 38 * Math.PI / 180;
+      ctx.fillStyle = "rgba(56,189,248,0.28)";
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y);
+      ctx.arc(pt.x, pt.y, 1.48 * scale * 1.4, yaw - coneRad, yaw + coneRad);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Shielding / 2nd-Man Press ring
+    if (isShield || is2ndPress) {
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.arc(pt.x, pt.y, 12.5, 0, Math.PI * 2); ctx.stroke();
+    }
+
+    // Stamina arc
+    if ($("ovStamina").checked) {
+      ctx.strokeStyle = stam > 0.45 ? "rgba(34,197,94,0.85)" : "rgba(239,68,68,0.9)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, 10.5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * stam);
+      ctx.stroke();
+    }
+
+    // Player body disk & facing tick
+    const isGK = (i % 11 === 0);
+    ctx.fillStyle = isGK ? (isHome ? "#f59e0b" : "#a855f7") : (isHome ? hCol : aCol);
+    ctx.strokeStyle = hasBall ? "#fff" : "rgba(0,0,0,0.65)";
+    ctx.lineWidth = hasBall ? 2.4 : 1.4;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 8.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Facing arrow
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(pt.x + Math.cos(yaw) * 6, pt.y + Math.sin(yaw) * 6);
+    ctx.lineTo(pt.x + Math.cos(yaw) * 12, pt.y + Math.sin(yaw) * 12);
+    ctx.stroke();
+
+    // Jersey number
+    const pMeta = isHome ? replay.meta.home.players[i] : replay.meta.away.players[i - 11];
+    ctx.fillStyle = "#fff";
+    ctx.font = "bold 9px sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(pMeta ? pMeta.num : (i % 11 + 1), pt.x, pt.y + 0.5);
+
+    // Charge bar above player (gold regular vs blue-violet stunning)
+    if (chg > 0.05) {
+      ctx.fillStyle = "rgba(0,0,0,0.7)";
+      ctx.fillRect(pt.x - 12, pt.y - 17, 24, 4);
+      ctx.fillStyle = isStunning ? "#a855f7" : "#facc15";
+      ctx.fillRect(pt.x - 12, pt.y - 17, 24 * chg, 4);
+    }
+  }
+
+  // 5) Ball with height elevation & ground shadow
+  const [bx, by, bz] = f.b;
+  const bp = worldToCanvas(bx, by);
+  const elevOffset = Math.min(bz * 4.5, 22);
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.beginPath(); ctx.ellipse(bp.x, bp.y + 2, 5.2, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+
+  const ballR = 4.6 + Math.min(bz * 0.8, 4.0);
+  ctx.fillStyle = "#ffffff";
+  ctx.strokeStyle = "#111";
+  ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.arc(bp.x, bp.y - elevOffset, ballR, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+}
+
+function tick(ts) {
+  if (!lastTs) lastTs = ts;
+  const dt = Math.min((ts - lastTs) / 1000, 0.1);
+  lastTs = ts;
+  if (playing && replay && replay.frames.length) {
+    const fps = replay.meta.fps || 20;
+    accum += dt * fps * speed;
+    const step = Math.floor(accum);
+    if (step > 0) {
+      accum -= step;
+      frameIdx = (frameIdx + step) % replay.frames.length;
+      render();
+    }
+  }
+  requestAnimationFrame(tick);
+}
+
+$("playBtn").onclick = () => { playing = !playing; $("playBtn").textContent = playing ? "Pause" : "Play"; };
+$("prevBtn").onclick = () => { if (!replay) return; playing = false; $("playBtn").textContent = "Play"; frameIdx = Math.max(0, frameIdx - 1); render(); };
+$("nextBtn").onclick = () => { if (!replay) return; playing = false; $("playBtn").textContent = "Play"; frameIdx = Math.min(replay.frames.length - 1, frameIdx + 1); render(); };
+$("speedSel").onchange = (e) => { speed = parseFloat(e.target.value); };
+$("scrubber").oninput = (e) => { frameIdx = parseInt(e.target.value, 10); render(); };
+["ovOffside","ovMatchup","ovPA2","ovBallArc","ovTargets","ovAnchors","ovStamina"].forEach(id => $(id).onchange = render);
+
+$("fileInput").onchange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try { loadReplayData(JSON.parse(reader.result), file.name); }
+    catch (err) { $("statusLine").textContent = "Invalid JSON: " + err.message; }
+  };
+  reader.readAsText(file);
+};
+
+window.addEventListener("keydown", (e) => {
+  if (e.code === "Space") { e.preventDefault(); $("playBtn").click(); }
+  if (e.code === "ArrowLeft") $("prevBtn").click();
+  if (e.code === "ArrowRight") $("nextBtn").click();
+});
+
+// Auto-load embedded data (if present) or fetch sample_replay.json when opened via local HTTP server
+if (window.LAINFUN_EMBEDDED_REPLAY) {
+  loadReplayData(window.LAINFUN_EMBEDDED_REPLAY, "Embedded 11v11 Match Replay");
+} else {
+  fetch("./sample_replay.json")
+    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .then(data => loadReplayData(data, "sample_replay.json"))
+    .catch(() => { $("statusLine").textContent = "Ready — click 'Load Replay JSON' to open sample_replay.json"; drawPitch(); });
+}
+
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

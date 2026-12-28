@@ -1,0 +1,92 @@
+{
+  "teams": [
+    {
+      "id": "aurelia_fc",
+      "name": "Aurelia FC",
+      "short_name": "AUR",
+      "primary_color": [0.11, 0.36, 0.84],
+      "secondary_color": [0.95, 0.96, 0.98],
+      "default_formation": "4-3-3",
+      "default_style": "possession",
+      "players": [
+        {"name": "M. Terlan", "number": 1, "role": "GK", "archetype": "sweeper_keeper", "foot": "R", "height": 1.89, "weight": 84, "speed": 58, "accel": 60, "ball_control": 74, "tight_possession": 70, "low_pass": 82, "lofted_pass": 84, "finishing": 35, "curl": 55, "physical": 78, "balance": 75, "def_awareness": 62, "tackling": 58, "gk_reflex": 88, "stamina": 74},
+        {"name": "D. Carvelo", "number": 2, "role": "RB", "archetype": "attacking_fullback", "foot": "R", "height": 1.78, "weight": 73, "speed": 84, "accel": 85, "ball_control": 82, "tight_possession": 80, "low_pass": 83, "lofted_pass": 84, "finishing": 64, "curl": 80, "physical": 74, "balance": 81, "def_awareness": 81, "tackling": 82, "gk_reflex": 40, "stamina": 89},
+        {"name": "R. Koundar", "number": 4, "role": "CB", "archetype": "build_up_cb", "foot": "R", "height": 1.86, "weight": 81, "speed": 81, "accel": 80, "ball_control": 79, "tight_possession": 76, "low_pass": 84, "lofted_pass": 83, "finishing": 54, "curl": 65, "physical": 85, "balance": 78, "def_awareness": 87, "tackling": 86, "gk_reflex": 40, "stamina": 84},
+        {"name": "P. Cuberas", "number": 5, "role": "CB", "archetype": "build_up_cb", "foot": "L", "height": 1.85, "weight": 79, "speed": 78, "accel": 79, "ball_control": 81, "tight_possession": 78, "low_pass": 86, "lofted_pass": 85, "finishing": 50, "curl": 68, "physical": 83, "balance": 79, "def_awareness": 86, "tackling": 85, "gk_reflex": 40, "stamina": 83},
+        {"name": "A. Baldon", "number": 3, "role": "LB", "archetype": "attacking_fullback", "foot": "L", "height": 1.76, "weight": 71, "speed": 88, "accel": 89, "ball_control": 82, "tight_possession": 82, "low_pass": 81, "lofted_pass": 80, "finishing": 63, "curl": 78, "physical": 72, "balance": 84, "def_awareness": 78, "tackling": 79, "gk_reflex": 40, "stamina": 88},
+        {"name": "S. Rodriano", "number": 6, "role": "DMF", "archetype": "anchor_man", "foot": "R", "height": 1.90, "weight": 83, "speed": 74, "accel": 75, "ball_control": 88, "tight_possession": 87, "low_pass": 91, "lofted_pass": 89, "finishing": 76, "curl": 80, "physical": 86, "balance": 83, "def_awareness": 89, "tackling": 88, "gk_reflex": 40, "stamina": 90},
+        {"name": "L. Pedrin", "number": 8, "role": "CMF", "archetype": "orchestrator", "foot": "R", "height": 1.74, "weight": 66, "speed": 80, "accel": 84, "ball_control": 92, "tight_possession": 93, "low_pass": 91, "lofted_pass": 88, "finishing": 75, "curl": 85, "physical": 69, "balance": 91, "def_awareness": 76, "tackling": 75, "gk_reflex": 40, "stamina": 89},
+        {"name": "F. De Joren", "number": 10, "role": "AMF", "archetype": "creative_playmaker", "foot": "R", "height": 1.80, "weight": 74, "speed": 83, "accel": 85, "ball_control": 91, "tight_possession": 90, "low_pass": 90, "lofted_pass": 87, "finishing": 79, "curl": 86, "physical": 76, "balance": 87, "def_awareness": 77, "tackling": 76, "gk_reflex": 40, "stamina": 88},
+        {"name": "Y. Lamaro", "number": 7, "role": "RWF", "archetype": "prolific_winger", "foot": "L", "height": 1.78, "weight": 70, "speed": 88, "accel": 91, "ball_control": 92, "tight_possession": 93, "low_pass": 85, "lofted_pass": 84, "finishing": 83, "curl": 90, "physical": 68, "balance": 90, "def_awareness": 58, "tackling": 56, "gk_reflex": 40, "stamina": 84},
+        {"name": "R. Lewanzo", "number": 9, "role": "CF", "archetype": "goal_poacher", "foot": "R", "height": 1.85, "weight": 81, "speed": 82, "accel": 83, "ball_control": 87, "tight_possession": 84, "low_pass": 81, "lofted_pass": 74, "finishing": 92, "curl": 84, "physical": 85, "balance": 82, "def_awareness": 55, "tackling": 50, "gk_reflex": 40, "stamina": 83},
+        {"name": "V. Rafino", "number": 11, "role": "LWF", "archetype": "prolific_winger", "foot": "R", "height": 1.77, "weight": 71, "speed": 89, "accel": 90, "ball_control": 88, "tight_possession": 88, "low_pass": 84, "lofted_pass": 84, "finishing": 84, "curl": 87, "physical": 73, "balance": 86, "def_awareness": 62, "tackling": 60, "gk_reflex": 40, "stamina": 88}
+      ]
+    },
+    {
+      "id": "nordstern_press",
+      "name": "Nordstern Press",
+      "short_name": "NRD",
+      "primary_color": [0.85, 0.14, 0.18],
+      "secondary_color": [0.12, 0.12, 0.14],
+      "default_formation": "4-2-3-1",
+      "default_style": "high_press",
+      "players": [
+        {"name": "M. Neuman", "number": 1, "role": "GK", "archetype": "sweeper_keeper", "foot": "R", "height": 1.93, "weight": 91, "speed": 63, "accel": 64, "ball_control": 76, "tight_possession": 71, "low_pass": 83, "lofted_pass": 86, "finishing": 35, "curl": 58, "physical": 84, "balance": 76, "def_awareness": 68, "tackling": 64, "gk_reflex": 89, "stamina": 75},
+        {"name": "J. Kimmor", "number": 6, "role": "RB", "archetype": "attacking_fullback", "foot": "R", "height": 1.77, "weight": 75, "speed": 81, "accel": 82, "ball_control": 85, "tight_possession": 84, "low_pass": 89, "lofted_pass": 90, "finishing": 72, "curl": 86, "physical": 77, "balance": 83, "def_awareness": 84, "tackling": 85, "gk_reflex": 40, "stamina": 93},
+        {"name": "D. Upamec", "number": 2, "role": "CB", "archetype": "destroyer", "foot": "R", "height": 1.87, "weight": 89, "speed": 86, "accel": 84, "ball_control": 74, "tight_possession": 71, "low_pass": 78, "lofted_pass": 78, "finishing": 48, "curl": 58, "physical": 91, "balance": 79, "def_awareness": 85, "tackling": 88, "gk_reflex": 40, "stamina": 86},
+        {"name": "K. Minjae", "number": 3, "role": "CB", "archetype": "destroyer", "foot": "R", "height": 1.90, "weight": 87, "speed": 85, "accel": 83, "ball_control": 75, "tight_possession": 72, "low_pass": 79, "lofted_pass": 78, "finishing": 50, "curl": 60, "physical": 90, "balance": 78, "def_awareness": 87, "tackling": 89, "gk_reflex": 40, "stamina": 87},
+        {"name": "A. Davior", "number": 19, "role": "LB", "archetype": "attacking_fullback", "foot": "L", "height": 1.83, "weight": 77, "speed": 95, "accel": 94, "ball_control": 82, "tight_possession": 82, "low_pass": 79, "lofted_pass": 80, "finishing": 66, "curl": 75, "physical": 80, "balance": 84, "def_awareness": 79, "tackling": 83, "gk_reflex": 40, "stamina": 91},
+        {"name": "L. Goretz", "number": 8, "role": "DMF", "archetype": "box_to_box", "foot": "R", "height": 1.89, "weight": 84, "speed": 83, "accel": 82, "ball_control": 82, "tight_possession": 80, "low_pass": 83, "lofted_pass": 81, "finishing": 78, "curl": 74, "physical": 88, "balance": 81, "def_awareness": 84, "tackling": 86, "gk_reflex": 40, "stamina": 92},
+        {"name": "K. Laimar", "number": 27, "role": "DMF", "archetype": "destroyer", "foot": "R", "height": 1.80, "weight": 74, "speed": 85, "accel": 86, "ball_control": 81, "tight_possession": 81, "low_pass": 82, "lofted_pass": 79, "finishing": 71, "curl": 72, "physical": 82, "balance": 84, "def_awareness": 86, "tackling": 88, "gk_reflex": 40, "stamina": 95},
+        {"name": "M. Olisen", "number": 17, "role": "RWF", "archetype": "prolific_winger", "foot": "L", "height": 1.84, "weight": 76, "speed": 87, "accel": 89, "ball_control": 89, "tight_possession": 90, "low_pass": 85, "lofted_pass": 86, "finishing": 84, "curl": 89, "physical": 76, "balance": 85, "def_awareness": 68, "tackling": 66, "gk_reflex": 40, "stamina": 87},
+        {"name": "J. Musial", "number": 42, "role": "AMF", "archetype": "hole_player", "foot": "R", "height": 1.84, "weight": 73, "speed": 87, "accel": 91, "ball_control": 93, "tight_possession": 94, "low_pass": 86, "lofted_pass": 81, "finishing": 85, "curl": 86, "physical": 73, "balance": 92, "def_awareness": 70, "tackling": 69, "gk_reflex": 40, "stamina": 88},
+        {"name": "L. Sanero", "number": 10, "role": "LWF", "archetype": "prolific_winger", "foot": "L", "height": 1.83, "weight": 79, "speed": 93, "accel": 92, "ball_control": 87, "tight_possession": 86, "low_pass": 82, "lofted_pass": 82, "finishing": 83, "curl": 86, "physical": 78, "balance": 84, "def_awareness": 65, "tackling": 64, "gk_reflex": 40, "stamina": 89},
+        {"name": "H. Kanor", "number": 9, "role": "CF", "archetype": "deep_lying_forward", "foot": "R", "height": 1.88, "weight": 86, "speed": 79, "accel": 79, "ball_control": 88, "tight_possession": 85, "low_pass": 88, "lofted_pass": 87, "finishing": 94, "curl": 88, "physical": 88, "balance": 83, "def_awareness": 66, "tackling": 62, "gk_reflex": 40, "stamina": 87}
+      ]
+    },
+    {
+      "id": "veloce_counter",
+      "name": "Veloce Counter",
+      "short_name": "VEL",
+      "primary_color": [0.06, 0.54, 0.36],
+      "secondary_color": [0.96, 0.86, 0.20],
+      "default_formation": "3-5-2",
+      "default_style": "quick_counter",
+      "players": [
+        {"name": "Y. Sommar", "number": 1, "role": "GK", "archetype": "defensive_keeper", "foot": "R", "height": 1.84, "weight": 80, "speed": 60, "accel": 63, "ball_control": 72, "tight_possession": 69, "low_pass": 79, "lofted_pass": 82, "finishing": 35, "curl": 55, "physical": 78, "balance": 82, "def_awareness": 66, "tackling": 60, "gk_reflex": 90, "stamina": 76},
+        {"name": "B. Pavaro", "number": 28, "role": "CB", "archetype": "build_up_cb", "foot": "R", "height": 1.86, "weight": 78, "speed": 82, "accel": 81, "ball_control": 78, "tight_possession": 76, "low_pass": 82, "lofted_pass": 82, "finishing": 60, "curl": 72, "physical": 84, "balance": 79, "def_awareness": 86, "tackling": 87, "gk_reflex": 40, "stamina": 86},
+        {"name": "F. Acerbo", "number": 15, "role": "CB", "archetype": "destroyer", "foot": "L", "height": 1.92, "weight": 88, "speed": 75, "accel": 74, "ball_control": 74, "tight_possession": 70, "low_pass": 78, "lofted_pass": 79, "finishing": 52, "curl": 58, "physical": 90, "balance": 74, "def_awareness": 90, "tackling": 89, "gk_reflex": 40, "stamina": 83},
+        {"name": "A. Baston", "number": 95, "role": "CB", "archetype": "build_up_cb", "foot": "L", "height": 1.90, "weight": 84, "speed": 81, "accel": 80, "ball_control": 82, "tight_possession": 78, "low_pass": 86, "lofted_pass": 88, "finishing": 58, "curl": 78, "physical": 86, "balance": 78, "def_awareness": 88, "tackling": 87, "gk_reflex": 40, "stamina": 86},
+        {"name": "D. Dumfro", "number": 2, "role": "RMF", "archetype": "attacking_fullback", "foot": "R", "height": 1.88, "weight": 84, "speed": 91, "accel": 89, "ball_control": 79, "tight_possession": 77, "low_pass": 79, "lofted_pass": 82, "finishing": 73, "curl": 74, "physical": 88, "balance": 80, "def_awareness": 78, "tackling": 81, "gk_reflex": 40, "stamina": 92},
+        {"name": "N. Barello", "number": 23, "role": "CMF", "archetype": "box_to_box", "foot": "R", "height": 1.75, "weight": 68, "speed": 85, "accel": 87, "ball_control": 88, "tight_possession": 89, "low_pass": 88, "lofted_pass": 87, "finishing": 78, "curl": 82, "physical": 76, "balance": 89, "def_awareness": 84, "tackling": 85, "gk_reflex": 40, "stamina": 95},
+        {"name": "H. Calhan", "number": 20, "role": "DMF", "archetype": "orchestrator", "foot": "R", "height": 1.78, "weight": 75, "speed": 77, "accel": 79, "ball_control": 87, "tight_possession": 85, "low_pass": 90, "lofted_pass": 92, "finishing": 83, "curl": 92, "physical": 77, "balance": 82, "def_awareness": 84, "tackling": 83, "gk_reflex": 40, "stamina": 89},
+        {"name": "H. Mkhito", "number": 22, "role": "CMF", "archetype": "box_to_box", "foot": "R", "height": 1.77, "weight": 74, "speed": 83, "accel": 84, "ball_control": 86, "tight_possession": 85, "low_pass": 86, "lofted_pass": 84, "finishing": 78, "curl": 81, "physical": 76, "balance": 84, "def_awareness": 80, "tackling": 79, "gk_reflex": 40, "stamina": 88},
+        {"name": "F. Dimarc", "number": 32, "role": "LMF", "archetype": "attacking_fullback", "foot": "L", "height": 1.75, "weight": 73, "speed": 85, "accel": 86, "ball_control": 85, "tight_possession": 84, "low_pass": 85, "lofted_pass": 91, "finishing": 78, "curl": 91, "physical": 74, "balance": 85, "def_awareness": 78, "tackling": 79, "gk_reflex": 40, "stamina": 89},
+        {"name": "M. Thuram", "number": 9, "role": "CF", "archetype": "goal_poacher", "foot": "R", "height": 1.92, "weight": 88, "speed": 92, "accel": 90, "ball_control": 84, "tight_possession": 82, "low_pass": 79, "lofted_pass": 74, "finishing": 86, "curl": 78, "physical": 90, "balance": 82, "def_awareness": 58, "tackling": 54, "gk_reflex": 40, "stamina": 88},
+        {"name": "L. Martiz", "number": 10, "role": "CF", "archetype": "goal_poacher", "foot": "R", "height": 1.74, "weight": 72, "speed": 86, "accel": 89, "ball_control": 88, "tight_possession": 87, "low_pass": 82, "lofted_pass": 76, "finishing": 91, "curl": 83, "physical": 83, "balance": 88, "def_awareness": 66, "tackling": 62, "gk_reflex": 40, "stamina": 89}
+      ]
+    },
+    {
+      "id": "valoria_united",
+      "name": "Valoria United",
+      "short_name": "VAL",
+      "primary_color": [0.94, 0.94, 0.96],
+      "secondary_color": [0.58, 0.44, 0.14],
+      "default_formation": "4-3-3",
+      "default_style": "quick_counter",
+      "players": [
+        {"name": "T. Courto", "number": 1, "role": "GK", "archetype": "defensive_keeper", "foot": "L", "height": 2.00, "weight": 96, "speed": 57, "accel": 58, "ball_control": 69, "tight_possession": 65, "low_pass": 76, "lofted_pass": 81, "finishing": 35, "curl": 52, "physical": 88, "balance": 72, "def_awareness": 64, "tackling": 58, "gk_reflex": 91, "stamina": 74},
+        {"name": "F. Valver", "number": 8, "role": "RB", "archetype": "box_to_box", "foot": "R", "height": 1.82, "weight": 78, "speed": 91, "accel": 90, "ball_control": 84, "tight_possession": 82, "low_pass": 86, "lofted_pass": 87, "finishing": 82, "curl": 82, "physical": 84, "balance": 83, "def_awareness": 83, "tackling": 84, "gk_reflex": 40, "stamina": 96},
+        {"name": "E. Milito", "number": 3, "role": "CB", "archetype": "destroyer", "foot": "R", "height": 1.86, "weight": 79, "speed": 87, "accel": 85, "ball_control": 77, "tight_possession": 74, "low_pass": 80, "lofted_pass": 81, "finishing": 54, "curl": 62, "physical": 88, "balance": 80, "def_awareness": 87, "tackling": 88, "gk_reflex": 40, "stamina": 87},
+        {"name": "A. Rudigo", "number": 22, "role": "CB", "archetype": "destroyer", "foot": "R", "height": 1.90, "weight": 85, "speed": 88, "accel": 84, "ball_control": 74, "tight_possession": 71, "low_pass": 78, "lofted_pass": 80, "finishing": 55, "curl": 60, "physical": 92, "balance": 78, "def_awareness": 88, "tackling": 89, "gk_reflex": 40, "stamina": 88},
+        {"name": "F. Mendon", "number": 23, "role": "LB", "archetype": "defensive_fullback", "foot": "L", "height": 1.80, "weight": 76, "speed": 88, "accel": 87, "ball_control": 81, "tight_possession": 81, "low_pass": 79, "lofted_pass": 77, "finishing": 60, "curl": 70, "physical": 86, "balance": 84, "def_awareness": 85, "tackling": 87, "gk_reflex": 40, "stamina": 89},
+        {"name": "A. Tchoua", "number": 14, "role": "DMF", "archetype": "anchor_man", "foot": "R", "height": 1.88, "weight": 82, "speed": 82, "accel": 81, "ball_control": 83, "tight_possession": 81, "low_pass": 85, "lofted_pass": 85, "finishing": 72, "curl": 74, "physical": 89, "balance": 81, "def_awareness": 87, "tackling": 88, "gk_reflex": 40, "stamina": 90},
+        {"name": "E. Camavi", "number": 6, "role": "CMF", "archetype": "box_to_box", "foot": "L", "height": 1.82, "weight": 73, "speed": 85, "accel": 87, "ball_control": 87, "tight_possession": 88, "low_pass": 86, "lofted_pass": 84, "finishing": 72, "curl": 78, "physical": 82, "balance": 88, "def_awareness": 83, "tackling": 86, "gk_reflex": 40, "stamina": 91},
+        {"name": "J. Bellin", "number": 5, "role": "AMF", "archetype": "hole_player", "foot": "R", "height": 1.86, "weight": 78, "speed": 86, "accel": 87, "ball_control": 90, "tight_possession": 90, "low_pass": 88, "lofted_pass": 85, "finishing": 87, "curl": 83, "physical": 87, "balance": 87, "def_awareness": 81, "tackling": 82, "gk_reflex": 40, "stamina": 93},
+        {"name": "R. Rodryg", "number": 11, "role": "RWF", "archetype": "prolific_winger", "foot": "R", "height": 1.74, "weight": 66, "speed": 89, "accel": 91, "ball_control": 90, "tight_possession": 91, "low_pass": 84, "lofted_pass": 81, "finishing": 86, "curl": 87, "physical": 70, "balance": 90, "def_awareness": 62, "tackling": 58, "gk_reflex": 40, "stamina": 85},
+        {"name": "K. Mbappo", "number": 9, "role": "CF", "archetype": "goal_poacher", "foot": "R", "height": 1.78, "weight": 75, "speed": 97, "accel": 97, "ball_control": 91, "tight_possession": 90, "low_pass": 83, "lofted_pass": 78, "finishing": 93, "curl": 87, "physical": 79, "balance": 88, "def_awareness": 50, "tackling": 46, "gk_reflex": 40, "stamina": 88},
+        {"name": "V. Juniro", "number": 7, "role": "LWF", "archetype": "prolific_winger", "foot": "R", "height": 1.76, "weight": 73, "speed": 96, "accel": 96, "ball_control": 92, "tight_possession": 93, "low_pass": 84, "lofted_pass": 81, "finishing": 88, "curl": 86, "physical": 74, "balance": 91, "def_awareness": 55, "tackling": 52, "gk_reflex": 40, "stamina": 89}
+      ]
+    }
+  ]
+}

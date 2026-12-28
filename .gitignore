@@ -1,0 +1,33 @@
+# Unreal Engine 5 generated directories
+Binaries/
+Build/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+.vscode/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+*.pdb
+*.obj
+*.log
+
+# CMake standalone build directories
+build/
+cmake-build-*/
+Testing/
+
+# Generated runtime replays (keep sample replay if explicitly tracked)
+replays/*.json
+!Tools/replay_viewer/sample_replay.json
+
+# OS artifacts
+.DS_Store
+Thumbs.db
